@@ -2,11 +2,11 @@
 
 I vibe-coded a website for showcasing my national park photography!
 
-[Explore the map](https://dhananjaichand.com/national-parks/) · [Visit Joshua Tree](https://dhananjaichand.com/national-parks/#/joshua-tree)
+[Explore the map](https://dhananjaichand.com/national-parks/) · [Visit Sequoia](https://dhananjaichand.com/national-parks/#/sequoia) · [Visit Joshua Tree](https://dhananjaichand.com/national-parks/#/joshua-tree)
 
 I wanted a way to remember a trip by the landscape I saw there. Each of the 65 parks on this map has its own SVG sketch. Add a photograph and that park comes to life in color.
 
-[![Illustrated map of U.S. national parks with Joshua Tree highlighted in color](docs/map.jpg)](https://dhananjaichand.com/national-parks/)
+[![Illustrated map of U.S. national parks with Sequoia and Joshua Tree highlighted in color](docs/map.jpg)](https://dhananjaichand.com/national-parks/)
 
 ## Explore
 
@@ -52,6 +52,8 @@ photos/
 
 Rename files to reorder them. Move a file out of the folder to remove it. The last photo controls whether the park counts as visited. The build accepts JPEG, PNG, WebP and AVIF, plus HEIC and HEIF on compatible Macs.
 
+**Month visited** — Choose a month and year in **Manage photos** and save. The editor stores the date locally in `visits.json`. Once a park has a photo, the date appears on its map tooltip, in search and beneath the gallery title. Clear the field to show just “Visited”.
+
 **Optional Google Photos album** — Paste a shared album link in the editor to add a link to the gallery. It does not sync photos or mark a park visited. Anyone with access to the published page can follow the link.
 
 ## How the map works
@@ -59,7 +61,7 @@ Rename files to reorder them. Move a file out of the folder to remove it. The la
 - [Park data](src/parks.mjs) and [SVG illustrations](src/art.mjs) are keyed by park ID. [Geography](src/geography.mjs) projects US Atlas boundaries using D3 Geo and places the insets.
 - [Browser code](src/app.js) positions sketches around their geographic anchors to keep nearby parks selectable. The page uses vanilla JavaScript, locally hosted fonts and SVG. It loads no map tiles or gallery images on the initial map view.
 - [Photo processing](src/photos.mjs) sorts filenames numerically, skips exact duplicates within a park and uses Sharp to strip metadata and write WebP copies. Galleries lazy-load 720 px thumbnails. Opening a photo requests the larger version, up to 2,048 px.
-- [The editor](dev.mjs) listens on the loopback interface. The public build has no upload endpoint. Git ignores `photos/` contents, `albums.json`, `previews/` and `dist/`.
+- [The editor](dev.mjs) listens on the loopback interface. The public build has no upload endpoint. Git ignores `photos/` contents, `albums.json`, `visits.json`, `previews/` and `dist/`.
 
 ## Publish
 

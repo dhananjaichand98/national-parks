@@ -5,6 +5,8 @@ photos/*
 !photos/.gitkeep
 albums.json
 albums.*.tmp
+visits.json
+visits.*.tmp
 
 Park-Sketchbook.png
 .env*

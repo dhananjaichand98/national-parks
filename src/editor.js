@@ -6,6 +6,8 @@ window.editPark = (park) => {
     <form method="dialog"><button aria-label="Cancel">×</button></form>
     <h2></h2>
     <p>${park.photos.length} ${park.photos.length === 1 ? 'photo' : 'photos'} saved on this Mac in <code>photos/${park.id}/</code></p>
+    <label for="visitMonth">Month visited (optional)</label>
+    <input id="visitMonth" type="month" placeholder="YYYY-MM" min="1000-01" max="9999-12">
     <label for="shared">Google Photos album</label>
     <input id="shared" type="url" autocomplete="off" placeholder="https://photos.app.goo.gl/…">
     <p>In Google Photos, use Share → Create link. Anyone with this link can view the album.</p>
@@ -21,6 +23,8 @@ window.editPark = (park) => {
   const status = find('#status'), previews = find('#proofs')
   find('h2').textContent = park.name
   link.value = park.album || ''
+  const month = find('#visitMonth')
+  month.value = localVisitMonths[park.id] || ''
   const clear = () => {
     for (const img of previews.querySelectorAll('img')) URL.revokeObjectURL(img.src)
     previews.replaceChildren()
@@ -37,9 +41,9 @@ window.editPark = (park) => {
   }
   dialog.onclose = () => {clear();dialog.remove()}
   save.onclick = async () => {
-    if(!link.reportValidity())return
+    if(!month.reportValidity() || !link.reportValidity())return
     const photos = []
-    save.disabled = link.disabled = files.disabled = find('form button').disabled = true
+    save.disabled = month.disabled = link.disabled = files.disabled = find('form button').disabled = true
     dialog.oncancel = e => e.preventDefault()
     try {
       let size = 0
@@ -63,13 +67,13 @@ window.editPark = (park) => {
       status.textContent = 'Saving…'
       const response = await fetch('/edit/'+park.id,{
         method:'POST', headers:{'Content-Type':'application/json','X-Park-Editor':'1'},
-        body:JSON.stringify({link:link.value,photos})
+        body:JSON.stringify({link:link.value,visitMonth:month.value,photos})
       })
       if (!response.ok) throw Error((await response.text()) || 'Could not save this gallery.')
       location.reload()
     }catch(error) {
       status.textContent = error.message
-      save.disabled = link.disabled = files.disabled = find('form button').disabled = false
+      save.disabled = month.disabled = link.disabled = files.disabled = find('form button').disabled = false
       dialog.oncancel = null
     }
   }

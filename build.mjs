@@ -5,7 +5,7 @@ import {
   copyFileSync,
 } from 'node:fs'
 import { preparePhotos } from './src/photos.mjs'
-import { readAlbums } from './src/albums.mjs'
+import { readAlbums, readVisits } from './src/albums.mjs'
 import { parks } from './src/parks.mjs'
 import { shapePaths, locate } from './src/geography.mjs'
 import { headerTree, headerSummit, illustration } from './src/art.mjs'
@@ -25,6 +25,8 @@ for (const [font, w] of [
 copy('node_modules/us-atlas/LICENSE', 'atlas-license.txt')
 for (const file of ['style.css', 'app.js', 'trail.svg', 'lens.svg']) copy('src/' + file, file)
 const albums = readAlbums()
+const visits = readVisits()
+const dateFormat = new Intl.DateTimeFormat('en-US', {month: 'long', year: 'numeric', timeZone: 'UTC'})
 if (new Set(parks.map((p) => p.id)).size !== parks.length)
   throw Error('Check park count or duplicate slugs')
 export const data = []
@@ -32,7 +34,11 @@ for (const p of parks.map(locate)) {
   const photos = await preparePhotos(p.id, folder)
   const album = albums[p.id] || ''
   // Only successfully processed local pictures count. A shared link is optional.
-  data.push({ ...p, visited: photos.length > 0, photos, album })
+  const visited = photos.length > 0
+  const visitMonth = visited ? visits[p.id] || '' : ''
+  const status = visitMonth ? 'Visited ' + dateFormat.format(new Date(visitMonth + '-01T00:00:00Z'))
+    : visited ? 'Visited' : 'Not yet visited'
+  data.push({ ...p, visited, visitMonth, status, photos, album })
 }
 const trees = '<g stroke-linecap="round" stroke-linejoin="round">' + headerTree + '</g>'
 save('trees.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56">${trees}</svg>`)
@@ -54,7 +60,7 @@ const parts = {
   pins: data
     .map(
       (p) =>
-        `<a class="pin ${p.visited ? 'visited' : ''}" href="#/${p.id}" aria-label="${p.name}, ${p.state}, ${p.visited ? 'visited' : 'not yet visited'}" ><svg aria-hidden="true" viewBox="0 0 64 56"><use href="#art-${p.id}"/></svg></a>`,
+        `<a class="pin ${p.visited ? 'visited' : ''}" href="#/${p.id}" aria-label="${p.name}, ${p.state}, ${p.status}" ><svg aria-hidden="true" viewBox="0 0 64 56"><use href="#art-${p.id}"/></svg></a>`,
     )
     .join('\n'),
   data: JSON.stringify(data).replaceAll('<', '\\u003c'),

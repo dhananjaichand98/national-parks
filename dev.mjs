@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {galleryVersion} from './src/photos.mjs'
 import {parks} from './src/parks.mjs'
-import {readAlbums, sharedLink} from './src/albums.mjs'
+import {readAlbums, readVisits, sharedLink, visitMonth} from './src/albums.mjs'
 
 let lastGallery
 function build() {
@@ -22,6 +22,11 @@ const types = {
   '.png':'image/png', '.txt':'text/plain'
 }
 let writing=false
+async function saveSettings(name, settings) {
+  const tmp=name+'.'+randomUUID()+'.tmp'
+  await writeFile(tmp, JSON.stringify(settings,null,2)+'\n',{flag:'wx'})
+  await rename(tmp,name+'.json')
+}
 async function save(req,id) {
   const chunks=[]
   let size=0
@@ -30,7 +35,12 @@ async function save(req,id) {
     if(size>32*1024*1024)throw Error('Choose fewer photos for this batch.')
     chunks.push(chunk)
   }
-  const {link,photos}=JSON.parse(Buffer.concat(chunks).toString())
+  const {link,photos,visitMonth:month}=JSON.parse(Buffer.concat(chunks).toString())
+  const visits=readVisits()
+  if(month!==undefined) {
+    if(visitMonth(month)) visits[id]=month
+    else delete visits[id]
+  }
   const url=sharedLink(link)
   const images=photos.map(data=>{
     const bytes=Buffer.from(data,'base64')
@@ -50,9 +60,8 @@ async function save(req,id) {
       await writeFile(dir+'/'+batch+'-'+String(i).padStart(3,'0')+'.jpg',image,{flag:'wx'})
     }
   }
-  const tmp='albums.'+randomUUID()+'.tmp'
-  await writeFile(tmp, JSON.stringify(links,null,2)+'\n',{flag:'wx'})
-  await rename(tmp,'albums.json')
+  await saveSettings('albums',links)
+  if(month!==undefined) await saveSettings('visits',visits)
   build()
 }
 const app=createServer(async (req,res)=>{
@@ -89,6 +98,8 @@ const app=createServer(async (req,res)=>{
     if(!type)return fail(404)
     if(file===resolve('dist/index.html') && !writing && galleryVersion()!==lastGallery) build()
     let body=await readFile(file)
+    // Let the local editor remember a month even before a park has publishable photos.
+    if(editor)body='const localVisitMonths = '+JSON.stringify(readVisits())+';\n'+body
     if(file===resolve('dist/index.html'))body=body.toString().replace('<script defer src="./app.js">',
       '<script defer src="./editor.js"></script><script defer src="./app.js">')
     res.writeHead(200,{'Content-Type':type})
