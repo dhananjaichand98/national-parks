@@ -1,6 +1,8 @@
 # My National Parks
 
-[Explore the map](https://dhananjaichand.com/national-parks/) · [Visit Joshua Tree](https://dhananjaichand.com/national-parks/#/joshua-tree) · [Portfolio](https://dhananjaichand.com/)
+I vibe-coded a website for showcasing my national park photography!
+
+[Explore the map](https://dhananjaichand.com/national-parks/) · [Visit Joshua Tree](https://dhananjaichand.com/national-parks/#/joshua-tree)
 
 I wanted a way to remember a trip by the landscape I saw there. Each of the 65 parks on this map has its own SVG sketch. Add a photograph and that park comes to life in color.
 
