@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f4e9">
+  <title>My National Parks</title>
+  <meta name="description" content="Explore an illustrated map of U.S. national parks. Open a sketch to see photographs from my trips.">
+  <link rel="icon" href="./trees.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="library" aria-hidden="true"><defs><!--symbols--></defs></svg>
+  <main id="atlas">
+    <!--portfolio-->
+    <header>
+      <h1><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#trees"/></svg>My National Parks<svg class="peaks" viewBox="0 0 64 56" aria-hidden="true"><use href="#summit"/></svg></h1>
+      <p class="count"><strong><!--total--></strong> of <!--count--> parks visited</p>
+    </header>
+    <section id="viewport" aria-label="Map of U.S. national parks">
+      <div id="scene">
+        <svg class="land" viewBox="-170 -112 1470 842" aria-hidden="true">
+          <defs>
+            <g id="ripple" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M-22 0q5 5 10 0 6 5 11 0 6 5 12 0 6 5 11 0M-13 9q5 4 11 0 7 4 13 0"/></g>
+            <g id="birds" fill="none" stroke="#6d756b" stroke-linecap="round" stroke-width="2.2">
+              <path d="M0 10q8-1 13 6 4-10 15-11M31 1q6 0 9 5 3-6 11-6M32 25q6-1 10 4 3-7 9-7"/>
+            </g>
+            <g id="point" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M-8-7 0-54 8-7 0 0Z" fill="#fffdf5"/><path d="M0-53 8-7 0 0Z" fill="currentColor"/>
+            </g>
+          </defs>
+          <g class="geography"><!--map--></g>
+          <g class="inscriptions desktop" text-anchor="middle">
+            <text x="4" y="91">Alaska</text><text x="34" y="658">Hawaii</text>
+            <text x="456" y="697">American Samoa</text><text x="1126" y="630">U.S. Virgin Islands</text>
+          </g>
+          <g class="sea desktop" text-anchor="middle">
+            <g transform="translate(-27 305) rotate(-12)"><text>Pacific</text><text y="24">Ocean</text><use href="#ripple" y="38"/></g>
+            <g transform="translate(1194 415) rotate(-8)"><text>Atlantic</text><text y="24">Ocean</text><use href="#ripple" y="38"/></g>
+            <use href="#ripple" x="-72" y="169"/><use href="#ripple" x="58" y="448"/>
+            <use href="#ripple" x="1096" y="491"/><use href="#ripple" x="1226" y="265"/>
+            <use href="#ripple" x="248" y="608"/><use href="#ripple" x="815" y="647"/>
+            <use href="#birds" x="19" y="206"/><use href="#birds" x="1135" y="320"/>
+          </g>
+          <g class="mobile inscriptions" text-anchor="middle">
+            <text x="290" y="-38">Alaska</text><text x="188" y="947">Hawaii</text>
+            <text x="592" y="947">American Samoa</text><text x="1006" y="947">U.S. Virgin Islands</text>
+          </g>
+          <g class="mobile sea">
+            <use href="#ripple" transform="translate(96 452) scale(1.5)"/>
+            <use href="#ripple" transform="translate(193 562) scale(1.5)"/>
+            <use href="#ripple" transform="translate(1103 523) scale(1.6)"/>
+            <use href="#ripple" transform="translate(818 668) scale(1.4)"/>
+            <use href="#birds" transform="translate(1109 409) scale(1.65)"/>
+            <use href="#birds" transform="translate(656 -137) scale(1.55)"/>
+            <use href="#ripple" transform="translate(655 -294) scale(1.55)"/>
+          </g>
+          <g class="compass" transform="translate(1205 -20)" text-anchor="middle" stroke="currentColor" fill="none">
+            <circle r="35"/><circle r="31" stroke-width="2.2" stroke-dasharray="1.4 5.09"/>
+            <g transform="scale(.68) rotate(45)"><use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/></g>
+            <use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+            <circle r="5" fill="#e4a03a" stroke-width="2"/>
+            <g stroke="none" fill="currentColor"><text y="-60">N</text><text y="73">S</text><text x="-67" y="6">W</text><text x="65" y="6">E</text></g>
+          </g>
+        </svg>
+        <!--pins-->
+      </div>
+      <div id="tooltip" hidden></div>
+    </section>
+    <div class="controls" aria-label="Map controls" role="group">
+      <button title="Zoom in" aria-label="Zoom in" id="plus"><svg viewBox="0 0 24 24"><path d="M4 12 20 11.6M12 4l-.3 16"/></svg></button>
+      <input id="zoom" type="range" min="100" max="450" step="1" value="100" aria-label="Map zoom">
+      <button title="Zoom out" aria-label="Zoom out" id="minus"><svg viewBox="0 0 24 24"><path d="M4 12 20 11.6"/></svg></button>
+      <button title="Reset map" aria-label="Reset map" id="reset"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <button id="indexButton" aria-label="Find a park" title="Find a park"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+  </main>
+  <dialog id="directory" aria-labelledby="directoryTitle">
+    <form method="dialog"><button aria-label="Close park list">×</button></form>
+    <h2 id="directoryTitle">Find a park</h2>
+    <input autofocus type="search" placeholder="Park or state" aria-label="Park or state" id="search">
+    <div id="results"></div>
+  </dialog>
+  <main id="album" hidden></main>
+  <dialog id="viewer" aria-label="Photo viewer">
+    <form method="dialog"><button aria-label="Close photo">×</button></form>
+    <button id="prev" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button id="next" aria-label="Next photo">›</button>
+  </dialog>
+  <script type="application/json" id="park-data"><!--data--></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "national-parks",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "test": "node test.mjs",
+    "export:portfolio": "node export-portfolio.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/caveat": "^6.0.2",
+    "@fontsource/patrick-hand": "^6.0.2",
+    "d3-geo": "^3.1.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.34.5",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
+  }
+}
